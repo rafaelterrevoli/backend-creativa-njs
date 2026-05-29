@@ -1,2 +1,2 @@
-# Proyecto Happy Art - Tienda Online
+# Proyecto Creativa
 # 

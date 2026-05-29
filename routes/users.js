@@ -11,7 +11,7 @@ const {
 const router = express.Router();
 
 router.get(
-  "/:id",
+  "/:userId",
   validatorHandler(schemaUserId, "params"),
   validateJWT,
   async (req, res) => {

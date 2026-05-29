@@ -1,0 +1,98 @@
+GET http://localhost:3000/
+###
+// Registrar un nuevo usuario
+POST http://localhost:3000/creativa/api/v1/users
+Content-Type: application/json
+
+{
+    "name": "Monica Mengual",
+    "email": "monica@test.com",
+    "password": "password_12345",
+    "commune": "San Ramon",
+    "phone": "+56986351811",
+    "address": "Calle Principal 123",
+    "age": 18
+ }
+###
+// Login
+POST http://localhost:3000/creativa/api/v1/users/login
+Content-Type: application/json
+
+{
+    "email": "rafael@test.com",
+    "password": "password_12345"
+}
+
+{{
+    $global.token=response.parsedBody.token
+    $global.userId=response.parsedBody.userId
+}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 375
+etag: W/"177-tlcOLaKXDn3w/Mqtz0nezzp601s"
+date: Fri, 29 May 2026 03:00:57 GMT
+connection: close
+###
+// Obtener información del usuario a través del ID de usuario
+GET http://localhost:3000/creativa/api/v1/users/{{$global.userId}}
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 307
+etag: W/"133-r2fjzvfa1VUsA0QzBa4sYXK1XAk"
+date: Fri, 29 May 2026 03:01:01 GMT
+connection: close
+###
+// Registrar un nuevo creador
+POST http://localhost:3000/creativa/api/v1/creators
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+	"userId": 1003,
+	"artisticName": "MonicaDraw",
+	"biography": "Ilustradora manga",
+	"socialMedia": "@monicadraw"
+}
+###
+
+// Obtener información del creador a través del ID de usuario
+GET http://localhost:3000/creativa/api/v1/creators/{{$global.userId}}
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 232
+etag: W/"e8-NsSq9nPIrdyZhfrDbj/b83zm2j4"
+date: Fri, 29 May 2026 02:50:42 GMT
+connection: close
+###
+// Modificar creador a través del ID de usuario
+PUT http://localhost:3000/creativa/api/v1/creators/{{$global.userId}}
+Content-Type: application/json
+Authorization: {{$global.token}}
+{
+    "artisticName": "RafaDraw",
+    "biography": "Artista digital y tradicional Mapuche",
+    "socialMedia": "@rafadraw"
+}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 235
+etag: W/"eb-6BRz1HgZi2q//jMSFCeV2Z2vqHM"
+date: Fri, 29 May 2026 02:50:50 GMT
+connection: close

@@ -1,17 +1,13 @@
-const productRoutes = require("../routes/products");
+const creatorsRoutes = require("../routes/creators");
 const userRoutes = require("../routes/users");
-const typeRoutes = require("../routes/types");
-const themeRoutes = require("../routes/themes");
 const express = require("express");
 
 
 function apiRoutes(app) {
   const router = express.Router();
-  app.use("/happyart/api/v1", router);
-  router.use("/products", productRoutes);
+  app.use("/creativa/api/v1", router);
+  router.use("/creators", creatorsRoutes);
   router.use("/users", userRoutes);
-  router.use("/types", typeRoutes);
-  router.use("/themes", themeRoutes);
 }
 
 module.exports = apiRoutes;

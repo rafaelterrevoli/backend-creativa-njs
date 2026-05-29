@@ -8,7 +8,7 @@ const validateJWT = (req, res, next) => {
   const accessToken = req.headers.authorization;
   if (!accessToken) {
     return res.status(401).json({
-      message: "No autorizado, falta token",
+      message: "No autorizado, falta header Authorization con el token",
       code: 401,
     });
   }
@@ -16,7 +16,7 @@ const validateJWT = (req, res, next) => {
   jwt.verify(accessToken, SECRET_KEY, (err) => {
     if (err) {
       return res.status(403).json({
-        message: "No autorizado, token expirado o inválido",
+        message: "No autorizado, token en el header Authorization expirado o inválido",
         code: 403,
       });
     }
