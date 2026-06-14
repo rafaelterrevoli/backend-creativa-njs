@@ -61,6 +61,7 @@ CREATE TABLE events (
     description TEXT,
     latitude FLOAT,
     longitude FLOAT,
+    region VARCHAR(100),
     commune VARCHAR(100),
     event_date TIMESTAMP,
     status VARCHAR(30),
@@ -71,11 +72,13 @@ CREATE TABLE events (
         ON DELETE CASCADE
 );
 
-INSERT INTO events (user_id, title, description, latitude, longitude, commune, event_date, status) VALUES
-(1000, 'Comic Con Chile', 'Evento de comics y manga', -33.4489, -70.6693, 'Santiago', '2026-10-10 15:00:00', 'activo'),
-(1000, 'Expo Anime', 'Convencion anime', -33.4372, -70.6506, 'Providencia', '2026-11-05 18:00:00', 'activo');
+INSERT INTO events (user_id, title, description, latitude, longitude, region, commune, event_date, status) VALUES
+(1001, 'Expo Dragon Ball', 'Exposición Dragon Ball', -33.4372, -70.6506, 'Region Metropolitana','San Miguel', '2026-12-02 18:00:00', 'activo'),
+(1000, 'Comic Con Chile', 'Evento de comics y manga', -33.4489, -70.6693, 'Region Metropolitana','Santiago', '2026-10-10 15:00:00', 'activo'),
+(1000, 'Expo Anime', 'Convencion anime', -33.4372, -70.6506, 'Region Metropolitana','Providencia', '2026-11-05 18:00:00', 'activo');
 
 select * from events
+
 
 
 -- ***********************
@@ -89,9 +92,8 @@ CREATE TABLE artwork (
     description TEXT,
     artwork_type VARCHAR(100),
     publication_date TIMESTAMP,
-    total_reads INT DEFAULT 0,
-    average_rating NUMERIC(2, 1) NOT NULL DEFAULT 0.0,
     status VARCHAR(30) CHECK (status IN ('pendiente', 'publicada', 'rechazada')),
+    images JSON,
 
     CONSTRAINT fk_artwork_creator
         FOREIGN KEY (creator_id)
@@ -100,9 +102,10 @@ CREATE TABLE artwork (
 );
 
 
-INSERT INTO artwork (creator_id, title, description, artwork_type, publication_date, total_reads, average_rating, status) VALUES
-(2000, 'Cyber Samurai', 'Manga futurista', 'manga', CURRENT_TIMESTAMP, 1500, 4.8, 'publicada'),
-(2001, 'Magic World', 'Fantasia medieval', 'comic', CURRENT_TIMESTAMP, 900, 4.5, 'publicada');
+INSERT INTO artwork (creator_id, title, description, artwork_type, publication_date, images) VALUES
+(2000, 'Casador X', 'El cuarto mundo', 'anime', CURRENT_TIMESTAMP, 'publicada', '["https://img.magnific.com/foto-gratis/chica-anime-corazones-palo_23-2152020035.jpg?w=360", "https://esle.io/storage/app/117290/drawing-easy-anime-girl-for-coloring.jpg"]'),
+(2000, 'Cyber Samurai', 'Manga futurista', 'manga', CURRENT_TIMESTAMP,'publicada', '["https://img.magnific.com/foto-gratis/chica-anime-corazones-palo_23-2152020035.jpg?w=360", "https://i.pinimg.com/originals/6c/01/db/6c01dbdb17bbbda3f608103d638f752b.jpg"]'),
+(2001, 'Magic World', 'Fantasia medieval', 'comic', CURRENT_TIMESTAMP,'publicada', '["https://i.pinimg.com/736x/9e/e7/b3/9ee7b393ec767668d075cd0a028d2dc9.jpg", "https://i.pinimg.com/236x/3b/96/fd/3b96fd6a16a55af02957eccb527a6363.jpg"]');
 
 
 select * from artwork
@@ -139,7 +142,7 @@ select * from chapter;
 -- TABLA COMENTARIO
 -- ***********************
 
-CREATE TABLE commentation (
+CREATE TABLE "comments" (
     comment_id INT GENERATED ALWAYS AS IDENTITY (START WITH 6000 INCREMENT BY 1) PRIMARY KEY,
     user_id INT NOT NULL,
     artwork_id INT NOT NULL,
@@ -165,14 +168,77 @@ CREATE TABLE commentation (
 );
 
 
-select * from commentation;
+select * from "comments";
 
-INSERT INTO commentation (user_id, artwork_id, chapter_id, contents, created_at, is_reported) VALUES
-(1000, 4000, 5001, 'Excelente obra artística. Me encantó', CURRENT_TIMESTAMP, false);
+INSERT INTO "comments" (user_id, artwork_id, chapter_id, contents, created_at, is_reported) VALUES
+(1001, 4001, 5002, 'Esto es la peor que he visto, este tipo no sabe nada de arte', CURRENT_TIMESTAMP, true),
+(1000, 4000, 5001, 'Excelente abra artistica. Me ancamto', CURRENT_TIMESTAMP, false);
+
+
+-- ***********************
+-- TABLA reactions
+-- ***********************
+CREATE TABLE reactions (
+    reaction_id INT GENERATED ALWAYS AS IDENTITY (START WITH 7000 INCREMENT BY 1) PRIMARY KEY,
+    artwork_id INT NOT NULL,
+    user_id INT NOT NULL,           
+    reaction_type VARCHAR(20), -- 'like', 'love', 'funny'
+    reaction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT unique_user_artwork_reaction UNIQUE (artwork_id, user_id),
+    FOREIGN KEY (artwork_id) REFERENCES artwork(artwork_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+INSERT INTO reactions (artwork_id, user_id, reaction_type, reaction_date) VALUES 
+(4000, 1000, 'like', CURRENT_TIMESTAMP),
+(4000, 1001, 'love', CURRENT_TIMESTAMP),
+(4001, 1001, 'funny', CURRENT_TIMESTAMP);
+
+select * from reactions
+
+
+-- ***********************
+-- TABLA reports
+-- ***********************
+CREATE TABLE reports (
+    report_id INT GENERATED ALWAYS AS IDENTITY (START WITH 8000 INCREMENT BY 1) PRIMARY KEY,
+    comment_id INT NOT NULL,
+    user_id INT NOT NULL,           
+    report_status VARCHAR(20), -- 'open', 'closed',
+    reason TEXT,
+    report_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (comment_id) REFERENCES "comments"(comment_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+INSERT INTO reports (comment_id, user_id, report_status, reason, report_date) VALUES 
+(6001, 1001, 'open', 'Este comentario es inadecuado', CURRENT_TIMESTAMP);
+
+select * from reports 
+
+-- ***********************
+-- TABLA ratings
+-- ***********************
+--CREATE TABLE ratings (
+--    raiting_id INT GENERATED ALWAYS AS IDENTITY (START WITH 8000 INCREMENT BY 1) PRIMARY KEY,
+--    artwork_id INT NOT NULL,
+--    user_id INT NOT NULL,    
+--    rating INT CHECK (rating BETWEEN 1 AND 7),
+--    rating_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--    FOREIGN KEY (artwork_id) REFERENCES artwork(artwork_id),
+--    FOREIGN KEY (user_id) REFERENCES users(user_id)
+--);
 
 
 --///////////////////////// otras querys ////////////////////////////
 
 -- ALTER TABLE perfil_creador RENAME TO creador;
+-- ALTER TABLE commentation RENAME TO "comments";
 -- ALTER TABLE users RENAME COLUMN password_hash TO password;
 -- DELETE FROM users WHERE user_id = 1;
+-- ALTER TABLE events ADD COLUMN region VARCHAR(100);
+-- ALTER TABLE artwork  DROP COLUMN average_rating;
+-- UPDATE events set region = 'Región Metropolitana' where user_id = 1000;
+-- update artwork set images = '["https://i.pinimg.com/736x/9e/e7/b3/9ee7b393ec767668d075cd0a028d2dc9.jpg", "https://i.pinimg.com/236x/3b/96/fd/3b96fd6a16a55af02957eccb527a6363.jpg"]' where artwork_id = 4002
+-- ALTER TABLE artwork ADD COLUMN images JSON;
+--ALTER TABLE artwork ALTER COLUMN images TYPE TEXT USING config::TEXT;

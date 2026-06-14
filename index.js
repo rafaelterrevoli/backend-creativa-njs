@@ -15,8 +15,8 @@ app.get("/", (req, res) => {
 });
 
 apiRoutes(app);
-app.use(errorHandler);
 app.use(errorlogs);
+app.use(errorHandler);
 
 app.listen(port, (req, res) => {
   console.log(`Server is running on port ${port}`);

@@ -1,25 +1,14 @@
 GET http://localhost:3000/
-###
-// Registrar un nuevo usuario
-POST http://localhost:3000/creativa/api/v1/users
-Content-Type: application/json
-
-{
-    "name": "Monica Mengual",
-    "email": "monica@test.com",
-    "password": "password_12345",
-    "commune": "San Ramon",
-    "phone": "+56986351811",
-    "address": "Calle Principal 123",
-    "age": 18
- }
+/*
+### USUARIO
+*/
 ###
 // Login
 POST http://localhost:3000/creativa/api/v1/users/login
 Content-Type: application/json
 
 {
-    "email": "rafael@test.com",
+    "email": "stefi@test.com",
     "password": "password_12345"
 }
 
@@ -32,24 +21,18 @@ HTTP/1.1 200  - OK
 x-powered-by: Express
 access-control-allow-origin: *
 content-type: application/json; charset=utf-8
-content-length: 375
-etag: W/"177-tlcOLaKXDn3w/Mqtz0nezzp601s"
-date: Fri, 29 May 2026 03:00:57 GMT
+content-length: 371
+etag: W/"173-TifjXM5i6kVOQovpdcIAatwoprU"
+date: Sat, 13 Jun 2026 21:43:58 GMT
 connection: close
 ###
 // Obtener información del usuario a través del ID de usuario
 GET http://localhost:3000/creativa/api/v1/users/{{$global.userId}}
 Content-Type: application/json
 Authorization: {{$global.token}}
-
-HTTP/1.1 200  - OK
-x-powered-by: Express
-access-control-allow-origin: *
-content-type: application/json; charset=utf-8
-content-length: 307
-etag: W/"133-r2fjzvfa1VUsA0QzBa4sYXK1XAk"
-date: Fri, 29 May 2026 03:01:01 GMT
-connection: close
+/*
+### CREADOR
+*/
 ###
 // Registrar un nuevo creador
 POST http://localhost:3000/creativa/api/v1/creators
@@ -69,13 +52,17 @@ GET http://localhost:3000/creativa/api/v1/creators/{{$global.userId}}
 Content-Type: application/json
 Authorization: {{$global.token}}
 
+{{
+    $global.creatorId=response.parsedBody.creatorId
+}}
+
 HTTP/1.1 200  - OK
 x-powered-by: Express
 access-control-allow-origin: *
 content-type: application/json; charset=utf-8
-content-length: 232
-etag: W/"e8-NsSq9nPIrdyZhfrDbj/b83zm2j4"
-date: Fri, 29 May 2026 02:50:42 GMT
+content-length: 214
+etag: W/"d6-vFYzktky4IjNccG7nzVy44JUG4Y"
+date: Mon, 08 Jun 2026 02:59:04 GMT
 connection: close
 ###
 // Modificar creador a través del ID de usuario
@@ -87,12 +74,573 @@ Authorization: {{$global.token}}
     "biography": "Artista digital y tradicional Mapuche",
     "socialMedia": "@rafadraw"
 }
+/*
+### EVENTO
+*/
+###
+// Crear evento
+POST http://localhost:3000/creativa/api/v1/events
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+    "userId": 1001,
+    "title": "Profesor Miyagi",
+    "description": "Exposición Profesor Miyagi",
+    "latitude": -33.4372,
+    "longitude": -70.6506,
+    "region": "Region Metropolitana",
+    "commune": "San Miguel",
+    "eventDate": "2026-09-12 21:00:00",
+    "status": "activo"
+}
+###
+// Obtener todos los eventos a través del ID de usuario
+GET http://localhost:3000/creativa/api/v1/events/{{$global.userId}}
+Content-Type: application/json
+Authorization: {{$global.token}}
+###
+// Modificar evento a través del ID del usuario
+PUT http://localhost:3000/creativa/api/v1/events/{{$global.userId}}
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+    "eventId": 3004,
+    "title": "Profesor Miyagi 3.0",
+    "description": "Exposición Profesor Miyagi 3.0",
+    "latitude": -33.4372,
+    "longitude": -70.6506,
+    "region": "Region Metropolitana",
+    "commune": "San Miguel",
+    "eventDate": "2026-09-12 22:00:00",
+    "status": "activo"
+}
+/*
+### OBRAS
+*/
+###
+// Obtener todos las obras a través del ID del creador.
+GET http://localhost:3000/creativa/api/v1/artworks/creator/{{$global.creatorId}}
+Content-Type: application/json
+Authorization: {{$global.token}}
 
 HTTP/1.1 200  - OK
 x-powered-by: Express
 access-control-allow-origin: *
 content-type: application/json; charset=utf-8
-content-length: 235
-etag: W/"eb-6BRz1HgZi2q//jMSFCeV2Z2vqHM"
-date: Fri, 29 May 2026 02:50:50 GMT
+content-length: 783
+etag: W/"30f-CzXnCJR9yRaVgkSkSGvJ5uq9yS8"
+date: Sun, 14 Jun 2026 03:08:39 GMT
+connection: close
+###
+// Obtener obra a través del ID de la obra.
+GET http://localhost:3000/creativa/api/v1/artworks/4001
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 420
+etag: W/"1a4-gwSptxD8iXDARDub7TkUq/QPDoU"
+date: Sun, 14 Jun 2026 03:09:42 GMT
+connection: close
+###
+// Registra obra de arte
+POST http://localhost:3000/creativa/api/v1/artworks
+Content-Type: application/json
+Authorization: {{$global.token}}
+{
+	"creatorId": 2001,
+	"title": "Magic Forest 4.0",
+	"description": "Espacio 4.0",
+	"artworkType": "comic",
+	"publicationDate": "2026-12-15T11:00:09.673Z",
+	"status": "pendiente",
+	"images": [
+		"https://w0.peakpx.com/wallpaper/194/277/HD-wallpaper-anime-girl-anime-girl-kawaii-kawai-cute-cat.jpg",
+		"https://w0.peakpx.com/wallpaper/350/59/HD-wallpaper-anime-girl-cat-cute-kawai-kawaii.jpg"
+	]
+}
+
+HTTP/1.1 201  - Created
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 446
+etag: W/"1be-qjG4fCmu9w2JrRl8amJAhcxh0G8"
+date: Sun, 14 Jun 2026 03:15:43 GMT
+connection: close
+###
+// Modifica obra de arte a través del ID de la obra. 
+PUT http://localhost:3000/creativa/api/v1/artworks/4004
+Content-Type: application/json
+Authorization: {{$global.token}}
+{
+	"title": "Magic Forest",
+	"description": "Espacio 2D con árboles y criaturas",
+	"artworkType": "comic",
+	"publicationDate": "2026-12-10T10:31:09.673Z",
+	"status": "publicada",
+	"images": [
+		"https://img.magnific.com/foto-gratis/chica-anime-corazones-palo_23-2152020035.jpg?w=360",
+		"https://i.pinimg.com/originals/6c/01/db/6c01dbdb17bbbda"
+	]
+}
+
+HTTP/1.1 401  - Unauthorized
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 84
+etag: W/"54-HK6ySEeLa8ZdIjsSsT6WijQepfo"
+date: Wed, 10 Jun 2026 02:50:03 GMT
+connection: close
+/*
+### CAPÍTULO
+*/
+###
+// Obtener todos las capitulos a través del ID de la obra
+GET http://localhost:3000/creativa/api/v1/chapters/artworks/4000
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 403  - Forbidden
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 93
+etag: W/"5d-0DxyymoDRaHvaPQRRjj+4d/4E18"
+date: Sat, 13 Jun 2026 16:20:54 GMT
+connection: close
+###
+// Obtener capitulo a través del ID del capitulo.
+GET http://localhost:3000/creativa/api/v1/chapters/5002
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 219
+etag: W/"db-u6r86UgLXjOrFts9Io2QcNshLKI"
+date: Sat, 13 Jun 2026 03:55:21 GMT
+connection: close
+###
+// Registrar un nuevo capítulo para una obra de arte
+POST http://localhost:3000/creativa/api/v1/chapters
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+    "artworkId": 4001,
+    "chapterNumber": 11,
+    "title": "Capítulo 11: El Comienzo",
+    "publicationDate": "2026-10-20T10:00:00.000Z",
+    "isPaid": true,
+    "price": 9.99
+}
+
+HTTP/1.1 201  - Created
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 232
+etag: W/"e8-F54huBgLnyy/xA/vRKOSDA1WBac"
+date: Sat, 13 Jun 2026 04:03:32 GMT
+connection: close
+###
+// Modificar capítulo a través del ID del capítulo
+PUT http://localhost:3000/creativa/api/v1/chapters/5003
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+    "artworkId": 4001,
+    "chapterNumber": 11,
+    "title": "Capítulo 11: El Comienzo",
+    "publicationDate": "2026-10-21T10:00:00.000Z",
+    "isPaid": false,
+    "price": 0
+}
+
+HTTP/1.1 403  - Forbidden
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 93
+etag: W/"5d-0DxyymoDRaHvaPQRRjj+4d/4E18"
+date: Sat, 13 Jun 2026 16:20:14 GMT
+connection: close
+###
+// Eliminar capítulo a través del ID del capítulo. NO SE PUEDE USAR HAY QUE MODIFICAR UN CONSTRAINT
+DELETE http://localhost:3000/creativa/api/v1/chapters/5002
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 500  - Internal Server Error
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 67
+etag: W/"43-h/DvhSuhp21EM8quwMQGp2XFIT8"
+date: Sat, 13 Jun 2026 04:21:58 GMT
+connection: close
+/*
+### COMETARIOS
+*/
+###
+// Obtener todos los comentarios a través del ID del usuario
+GET http://localhost:3000/creativa/api/v1/comments/users/1001
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 404  - Not Found
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 72
+etag: W/"48-edLvuMHXFA5VVQAJovaeOvjcRdw"
+date: Sat, 13 Jun 2026 17:51:09 GMT
+connection: close
+###
+// Obtener todos los comentarios a través del ID de la obra
+GET http://localhost:3000/creativa/api/v1/comments/artworks/4001
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 653
+etag: W/"28d-RoHHvVWUpLXM1IO3kD+o/AEuCm0"
+date: Sat, 13 Jun 2026 17:51:52 GMT
+connection: close
+###
+// Obtener todos los comentarios a través del ID del capítulo
+GET http://localhost:3000/creativa/api/v1/comments/chapters/5002
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 653
+etag: W/"28d-KURsGxtEflKiMUcMrx2YvIPjpro"
+date: Sat, 13 Jun 2026 17:26:43 GMT
+connection: close
+###
+// Obtener todos los comentarios a través del ID del capítulo
+POST http://localhost:3000/creativa/api/v1/comments
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{ 
+    "userId": 1001,
+    "artworkId": 4001,
+    "chapterId": 5002,
+    "contents": "Maravilloso e impresionante.",
+    "createdAt": "2026-06-07T07:58:04.489Z"
+}
+
+HTTP/1.1 201  - Created
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 216
+etag: W/"d8-BzN/2pnhnzc5eYGK4izGFMaUIJA"
+date: Sat, 13 Jun 2026 17:25:41 GMT
+connection: close
+###
+// Marcar comentario como reportado a través del ID del comentario, endpoint para cualquier usuario
+PUT http://localhost:3000/creativa/api/v1/comments/report/6000
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 243
+etag: W/"f3-RVOZr9v2WI/rSbKOpKWUczTm+2Y"
+date: Sat, 13 Jun 2026 21:26:46 GMT
+connection: close
+###
+// Modificar comentario a través del ID del comentario
+PUT http://localhost:3000/creativa/api/v1/comments/6000
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+    "userId": 1000,
+	"artworkId": 4000,
+	"chapterId": 5001,
+	"contents": "Excelente abra artistica. Me ancamto",
+	"createdAt": "2026-05-26T06:37:01.149Z",
+	"isReported": false
+}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 244
+etag: W/"f4-lCCTdiiQnaR3z1TEWSUVSqzhzcA"
+date: Sat, 13 Jun 2026 21:48:04 GMT
+connection: close
+###
+DELETE http://localhost:3000/creativa/api/v1/comments/6000
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 58
+etag: W/"3a-pDG7t7YhfVmnEGxfGQ8CD4KnPnw"
+date: Sat, 13 Jun 2026 21:49:11 GMT
+connection: close
+/*
+### REACIONES
+*/
+###
+GET http://localhost:3000/creativa/api/v1/reactions/7001
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 180
+etag: W/"b4-C12yWeSnfxOqc8vDUjTCeMXG7So"
+date: Sat, 13 Jun 2026 23:00:45 GMT
+connection: close
+###
+GET http://localhost:3000/creativa/api/v1/reactions/users/1001
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 313
+etag: W/"139-XVfkW7ITkmZMP2cjMlLBYYGylXg"
+date: Sat, 13 Jun 2026 23:05:44 GMT
+connection: close
+###
+// Obtener todas las reacciones a través del ID de la obra
+GET http://localhost:3000/creativa/api/v1/reactions/artworks/4000
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 198
+etag: W/"c6-5cWLdSbcdvyCSe1uYJaw2jTY1fU"
+date: Sat, 13 Jun 2026 23:04:48 GMT
+connection: close
+###
+// Registrar reacción
+POST http://localhost:3000/creativa/api/v1/reactions
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+    "userId": 1000,
+    "artworkId": 4001,
+    "reactionType": "love",
+    "reactionDate": "2026-06-07T00:49:01.909Z"
+}
+
+
+HTTP/1.1 201  - Created
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 182
+etag: W/"b6-fGrg3v1T2vp4LDx6ZDFmUoMlDSA"
+date: Sun, 14 Jun 2026 00:14:54 GMT
+connection: close
+###
+// Modificar reacción a través del reactionId
+PUT http://localhost:3000/creativa/api/v1/reactions/7006
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+    "userId": 1000,
+    "artworkId": 4001,
+    "reactionType": "funny",
+    "reactionDate": "2026-06-07T00:49:01.909Z"
+}
+
+HTTP/1.1 400  - Bad Request
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 63
+etag: W/"3f-xFLPUpr6vdXlA5QTlHCaboYbdRw"
+date: Sun, 14 Jun 2026 00:17:45 GMT
+connection: close
+###
+// Eliminar reacción a través del reactionId
+DELETE http://localhost:3000/creativa/api/v1/reactions/7006
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 57
+etag: W/"39-PFFHJCFbvKMv5xUwrixt/GXLgUU"
+date: Sun, 14 Jun 2026 00:18:23 GMT
+connection: close
+/*
+### REPORTES
+*/
+###
+// Obtener reporte a través del ID del reporte
+GET http://localhost:3000/creativa/api/v1/reports/8000
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 218
+etag: W/"da-/dvXj/iGvZ383X2X7lPRZ9nBqm0"
+date: Sun, 14 Jun 2026 01:19:14 GMT
+connection: close
+###
+// Obtener reporte con su comentario a través del ID del reporte
+GET http://localhost:3000/creativa/api/v1/reports/reportWithComment/8000
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 296
+etag: W/"128-gINodNx33eBmv7KMilqfo2cZ/Lc"
+date: Sun, 14 Jun 2026 02:17:37 GMT
+connection: close
+###
+// Obtener reportes a través del ID del comentario
+GET http://localhost:3000/creativa/api/v1/reports/comments/6001
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 565
+etag: W/"235-k+hZOfVQDz99w91gSuZsOHYW0W0"
+date: Sun, 14 Jun 2026 01:30:32 GMT
+connection: close
+###
+
+// Obtener reportes a través del ID del usuario
+GET http://localhost:3000/creativa/api/v1/reports/users/1003
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 238
+etag: W/"ee-QPNcBHD5h2XZTrTs2XkqiNR8HcM"
+date: Sun, 14 Jun 2026 01:30:25 GMT
+connection: close
+###
+// Registrar reporte
+POST http://localhost:3000/creativa/api/v1/reports
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+    "userId": 1003,
+    "commentId": 6001,
+    "reportStatus": "open",
+    "reason": "Elimeninar este comentario por favor",
+    "reportDate": "2026-06-14T04:43:55.697Z"
+}
+
+HTTP/1.1 201  - Created
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 224
+etag: W/"e0-GXdTURv1no1zoQkJrXJjlcr6dMk"
+date: Sun, 14 Jun 2026 01:29:29 GMT
+connection: close
+###
+// Modificar estado del reporte
+PUT http://localhost:3000/creativa/api/v1/reports
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+    "reportId": 8000,
+    "reportStatus": "open"
+}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 201
+etag: W/"c9-5zhr5Ru0bq2yobWiOXutI8jR/l0"
+date: Sun, 14 Jun 2026 01:37:23 GMT
+connection: close
+###
+// Modificar reporte a través del ID del reporte
+PUT http://localhost:3000/creativa/api/v1/reports/8002
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+{
+	"commentId": 6001,
+	"userId": 1003,
+	"reportStatus": "open",
+	"reason": "Eliminar este comentario por favor",
+	"reportDate": "2026-06-14T08:43:55.697Z"
+}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 206
+etag: W/"ce-Yhx4OkH3rRturzwSwoDzJQ23L5k"
+date: Sun, 14 Jun 2026 01:39:37 GMT
+connection: close
+###
+// Eliminar reporte a través del ID del reporte
+DELETE http://localhost:3000/creativa/api/v1/reports/8002
+Content-Type: application/json
+Authorization: {{$global.token}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 55
+etag: W/"37-A+HQGd8GxkwgrR5Y/gWnnLR1yMA"
+date: Sun, 14 Jun 2026 01:42:33 GMT
 connection: close
